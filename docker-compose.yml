@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: ppms-mysql
+    restart: on-failure
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: ppms
+    volumes:
+      - ppms-mysql-data:/var/lib/mysql
+    ports:
+      - 3307:3306
+volumes:
+  ppms-mysql-data:
