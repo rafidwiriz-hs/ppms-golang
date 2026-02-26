@@ -6,11 +6,11 @@ import (
 	"net/http"
 	"strconv"
 
-	"git.convergeict.com/firing-squad/PPMS-v3/api/models"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/models/request"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/models/response"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/repository"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/utils"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/models"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/models/request"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/models/response"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/repository"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/utils"
 	"github.com/gorilla/mux"
 )
 

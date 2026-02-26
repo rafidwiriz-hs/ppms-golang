@@ -1,8 +1,8 @@
 package routes
 
 import (
-	"git.convergeict.com/firing-squad/PPMS-v3/api/controllers"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/repository"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/controllers"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/repository"
 	"github.com/gorilla/mux"
 )
 

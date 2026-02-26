@@ -1,7 +1,7 @@
 package models
 
 import (
-	"git.convergeict.com/firing-squad/PPMS-v3/api/config"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/config"
 	"github.com/jinzhu/gorm"
 )
 

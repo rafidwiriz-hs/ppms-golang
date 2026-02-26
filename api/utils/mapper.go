@@ -1,8 +1,8 @@
 package utils
 
 import (
-	"git.convergeict.com/firing-squad/PPMS-v3/api/models"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/models/response"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/models"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/models/response"
 )
 
 // MapToResponse takes a slice of models and a mapper function, and returns a slice of response structs

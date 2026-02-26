@@ -25,9 +25,9 @@ import (
 	"net/http"
 	"os"
 
-	"git.convergeict.com/firing-squad/PPMS-v3/api/config"
-	_ "git.convergeict.com/firing-squad/PPMS-v3/api/docs"
-	"git.convergeict.com/firing-squad/PPMS-v3/api/routes"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/config"
+	_ "github.com/Hyperscal-Solutions/ppms-golang/api/docs"
+	"github.com/Hyperscal-Solutions/ppms-golang/api/routes"
 	"github.com/gorilla/mux"
 	"github.com/rs/cors"
 	"github.com/subosito/gotenv"
