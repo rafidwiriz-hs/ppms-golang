@@ -29,9 +29,9 @@ func NewAddonController(addonRepo repository.AddonRepository) *AddonController {
 //	@Tags			Addon
 //	@Accept			json
 //	@Produce		json
-//	@Success		200	{object}	models.Pagination[[]response.AddonResponse]
+//	@Success		200	{object}	response.ResponseModelList[[]response.AddonResponse]
 //	@Security		BearerAuth
-//	@Router			/api/product/addon [get]
+//	@Router			/api/product/addon/ [get]
 func (c *AddonController) GetListAddons(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("API : GetListAddons")
 	var pagination models.Pagination
@@ -41,7 +41,7 @@ func (c *AddonController) GetListAddons(w http.ResponseWriter, r *http.Request) 
 
 	paginationResponse, _ := c.AddonRepo.GetListAddons(pagination)
 
-	res, _ := json.Marshal(paginationResponse)
+	res, _ := json.Marshal((response.GetResponseModel(paginationResponse.Rows, int(paginationResponse.TotalRows), paginationResponse.GetNextPage(), paginationResponse.GetPreviousPage())))
 
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
@@ -58,7 +58,7 @@ func (c *AddonController) GetListAddons(w http.ResponseWriter, r *http.Request) 
 //	@Param			addon	body		request.AddonRequest	true	"Addon model"
 //	@Success		200		{object}	response.AddonResponse
 //	@Security		BearerAuth
-//	@Router			/api/product/addon  [post]
+//	@Router			/api/product/addon/  [post]
 func (c *AddonController) CreateAddon(w http.ResponseWriter, r *http.Request) {
 	CreateAddon := &request.AddonRequest{}
 	utils.ParseBody(r, CreateAddon)
@@ -163,7 +163,7 @@ func NewAddonCategoryController(addonCategoryRepo repository.AddonCategoryReposi
 //	@Produce		json
 //	@Success		200	{object}	response.ResponseModelList[[]response.AddonCategoryResponse]
 //	@Security		BearerAuth
-//	@Router			/api/product/addon/categories [get]
+//	@Router			/api/product/addon/categories/ [get]
 func (c *AddonCategoryController) GetListAddonCategories(w http.ResponseWriter, r *http.Request) {
 	fmt.Println("API : GetListAddonCategories")
 	newAddonCategories := c.AddonCategoryRepo.GetListAddonCategories()

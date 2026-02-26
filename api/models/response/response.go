@@ -12,10 +12,10 @@ var ErrorCodeList map[string]struct {
 }
 
 type ResponseModelList[T any] struct {
-	Count    int     `json:"count"`
-	Next     *string `json:"next"`
-	Previous *string `json:"previous"`
-	Results  T       `json:"results"`
+	Count    int  `json:"count"`
+	Next     *int `json:"next"`
+	Previous *int `json:"previous"`
+	Results  T    `json:"results"`
 }
 
 func init() {
@@ -37,11 +37,11 @@ func init() {
 	}
 }
 
-func GetResponseModel[T any](data T, count int, nextUrl *string, prevUrl *string) *ResponseModelList[T] {
+func GetResponseModel[T any](data T, count int, nextPage *int, prevPage *int) *ResponseModelList[T] {
 	return &ResponseModelList[T]{
 		Count:    count,
-		Next:     nextUrl,
-		Previous: prevUrl,
+		Next:     nextPage,
+		Previous: prevPage,
 		Results:  data,
 	}
 }

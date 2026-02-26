@@ -10,7 +10,7 @@
 //	@license.url	http://www.apache.org/licenses/LICENSE-2.0.html
 
 //	@host		localhost:8080
-//	@BasePath	/api
+//	@BasePath	/
 
 //	@securityDefinitions.basic	BasicAuth
 
@@ -57,7 +57,8 @@ func main() {
 	// Serve Swagger UI
 	r.PathPrefix("/swagger/").Handler(httpSwagger.WrapHandler)
 
-	product := r.PathPrefix("/product").Subrouter()
+	api := r.PathPrefix("/api").Subrouter()
+	product := api.PathPrefix("/product").Subrouter()
 	routes.AddonRoutes(product)
 
 	// Enable CORS for all routes

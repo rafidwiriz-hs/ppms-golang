@@ -1,19 +1,5 @@
-basePath: /api
+basePath: /
 definitions:
-  models.Pagination:
-    properties:
-      limit:
-        type: integer
-      page:
-        type: integer
-      rows: {}
-      sort:
-        type: string
-      total_pages:
-        type: integer
-      total_rows:
-        type: integer
-    type: object
   request.AddonRequest:
     properties:
       delivery_fee:
@@ -74,12 +60,25 @@ definitions:
       count:
         type: integer
       next:
-        type: string
+        type: integer
       previous:
-        type: string
+        type: integer
       results:
         items:
           $ref: '#/definitions/response.AddonCategoryResponse'
+        type: array
+    type: object
+  response.ResponseModelList-array_response_AddonResponse:
+    properties:
+      count:
+        type: integer
+      next:
+        type: integer
+      previous:
+        type: integer
+      results:
+        items:
+          $ref: '#/definitions/response.AddonResponse'
         type: array
     type: object
 host: localhost:8080
@@ -95,7 +94,7 @@ info:
   title: Go PPMS API
   version: "1.0"
 paths:
-  /api/product/addon:
+  /api/product/addon/:
     get:
       consumes:
       - application/json
@@ -106,7 +105,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/models.Pagination'
+            $ref: '#/definitions/response.ResponseModelList-array_response_AddonResponse'
       security:
       - BearerAuth: []
       summary: Get Addon List
@@ -192,7 +191,7 @@ paths:
       summary: Update Addon By ID
       tags:
       - Addon
-  /api/product/addon/categories:
+  /api/product/addon/categories/:
     get:
       consumes:
       - application/json

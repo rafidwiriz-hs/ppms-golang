@@ -7,7 +7,7 @@ import (
 
 // MapToResponse takes a slice of models and a mapper function, and returns a slice of response structs
 func MapToResponseList[T any, U any](models []T, mapper func(T) U) []U {
-	var responses []U
+	var responses = make([]U, 0)
 	for _, model := range models {
 		responses = append(responses, mapper(model))
 	}

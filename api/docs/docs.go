@@ -24,7 +24,7 @@ const docTemplate = `{
     "host": "{{.Host}}",
     "basePath": "{{.BasePath}}",
     "paths": {
-        "/api/product/addon": {
+        "/api/product/addon/": {
             "get": {
                 "security": [
                     {
@@ -46,7 +46,7 @@ const docTemplate = `{
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/models.Pagination"
+                            "$ref": "#/definitions/response.ResponseModelList-array_response_AddonResponse"
                         }
                     }
                 }
@@ -89,7 +89,7 @@ const docTemplate = `{
                 }
             }
         },
-        "/api/product/addon/categories": {
+        "/api/product/addon/categories/": {
             "get": {
                 "security": [
                     {
@@ -210,27 +210,6 @@ const docTemplate = `{
         }
     },
     "definitions": {
-        "models.Pagination": {
-            "type": "object",
-            "properties": {
-                "limit": {
-                    "type": "integer"
-                },
-                "page": {
-                    "type": "integer"
-                },
-                "rows": {},
-                "sort": {
-                    "type": "string"
-                },
-                "total_pages": {
-                    "type": "integer"
-                },
-                "total_rows": {
-                    "type": "integer"
-                }
-            }
-        },
         "request.AddonRequest": {
             "type": "object",
             "properties": {
@@ -322,15 +301,35 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "next": {
-                    "type": "string"
+                    "type": "integer"
                 },
                 "previous": {
-                    "type": "string"
+                    "type": "integer"
                 },
                 "results": {
                     "type": "array",
                     "items": {
                         "$ref": "#/definitions/response.AddonCategoryResponse"
+                    }
+                }
+            }
+        },
+        "response.ResponseModelList-array_response_AddonResponse": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "next": {
+                    "type": "integer"
+                },
+                "previous": {
+                    "type": "integer"
+                },
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/response.AddonResponse"
                     }
                 }
             }
@@ -352,7 +351,7 @@ const docTemplate = `{
 var SwaggerInfo = &swag.Spec{
 	Version:          "1.0",
 	Host:             "localhost:8080",
-	BasePath:         "/api",
+	BasePath:         "/",
 	Schemes:          []string{},
 	Title:            "Go PPMS API",
 	Description:      "",

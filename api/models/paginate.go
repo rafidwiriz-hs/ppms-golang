@@ -33,6 +33,30 @@ func (p *Pagination) GetPage() int {
 	return p.Page
 }
 
+func (p *Pagination) GetNextPage() *int {
+	if p.Page == 0 {
+		p.Page = 1
+	}
+	var nextPage = p.Page + 1
+	if nextPage > p.GetPage() {
+		return nil
+	} else {
+		return &nextPage
+	}
+}
+
+func (p *Pagination) GetPreviousPage() *int {
+	if p.Page == 0 {
+		p.Page = 1
+	}
+	var prevPage = p.Page - 1
+	if prevPage < 1 {
+		return nil
+	} else {
+		return &prevPage
+	}
+}
+
 func (p *Pagination) GetSort() string {
 	if p.Sort == "" {
 		p.Sort = "Id desc"
