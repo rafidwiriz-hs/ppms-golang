@@ -3,8 +3,8 @@ package config
 import (
 	"fmt"
 
-	"github.com/jinzhu/gorm"
-	_ "github.com/jinzhu/gorm/dialects/mysql"
+	"gorm.io/driver/mysql"
+	"gorm.io/gorm"
 )
 
 var db *gorm.DB
@@ -18,7 +18,7 @@ func Connect() {
 
 	fmt.Println("DB Connection : ", dbConfig.ConnectionString)
 
-	d, err := gorm.Open(dbConfig.Driver, dbConfig.ConnectionString)
+	d, err := gorm.Open(mysql.Open(dbConfig.ConnectionString), &gorm.Config{})
 	if err != nil {
 		panic(err)
 	}

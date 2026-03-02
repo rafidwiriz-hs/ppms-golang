@@ -6,7 +6,7 @@ import (
 	"github.com/Hyperscal-Solutions/ppms-golang/api/models/request"
 	"github.com/Hyperscal-Solutions/ppms-golang/api/models/response"
 	"github.com/Hyperscal-Solutions/ppms-golang/api/utils"
-	"github.com/jinzhu/gorm"
+	"gorm.io/gorm"
 )
 
 // Addon

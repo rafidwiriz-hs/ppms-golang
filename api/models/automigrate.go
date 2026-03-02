@@ -2,7 +2,7 @@ package models
 
 import (
 	"github.com/Hyperscal-Solutions/ppms-golang/api/config"
-	"github.com/jinzhu/gorm"
+	"gorm.io/gorm"
 )
 
 var db *gorm.DB
