@@ -4,6 +4,7 @@ import (
 	"fmt"
 
 	"gorm.io/driver/mysql"
+	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
 
@@ -18,7 +19,15 @@ func Connect() {
 
 	fmt.Println("DB Connection : ", dbConfig.ConnectionString)
 
-	d, err := gorm.Open(mysql.Open(dbConfig.ConnectionString), &gorm.Config{})
+	var dbDriver gorm.Dialector
+	switch dbConfig.Driver {
+	case "mysql":
+		dbDriver = mysql.Open(dbConfig.ConnectionString)
+	case "postgresql":
+		dbDriver = postgres.Open(dbConfig.ConnectionString)
+	}
+
+	d, err := gorm.Open(dbDriver, &gorm.Config{})
 	if err != nil {
 		panic(err)
 	}
